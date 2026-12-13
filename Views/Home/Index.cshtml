@@ -1,0 +1,219 @@
+﻿@{
+    ViewData["Title"] = "Головна";
+}
+
+<!-- Головний банер -->
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <h1>Валізи, сумки та гаманці для кожної подорожі</h1>
+
+            <div class="hero-buttons">
+
+                <a href="/Catalog" class="btn-primary">
+                    Перейти до каталогу
+                </a>
+
+                <a href="/Catalog?sale=true" class="btn-outline">
+                    Усі знижки
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Місце для фотографії банера -->
+        <div class="hero-image">
+            <i data-lucide="luggage"></i>
+            <span>Фото банера</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- Категорії товарів -->
+<section class="categories-section container">
+
+    <h2 class="section-title">Категорії</h2>
+
+    <div class="categories-grid">
+
+        <a href="/Catalog?category=suitcases" class="category-card">
+            <div class="category-icon">
+                <i data-lucide="luggage"></i>
+            </div>
+            <span>Валізи</span>
+        </a>
+
+        <a href="/Catalog?category=bags" class="category-card">
+            <div class="category-icon">
+                <i data-lucide="shopping-bag"></i>
+            </div>
+            <span>Сумки</span>
+        </a>
+
+        <a href="/Catalog?category=backpacks" class="category-card">
+            <div class="category-icon">
+                <i data-lucide="backpack"></i>
+            </div>
+            <span>Рюкзаки</span>
+        </a>
+
+        <a href="/Catalog?category=waistbags" class="category-card">
+            <div class="category-icon">
+                <i data-lucide="briefcase"></i>
+            </div>
+            <span>Бананки</span>
+        </a>
+
+        <a href="/Catalog?category=wallets" class="category-card">
+            <div class="category-icon">
+                <i data-lucide="wallet"></i>
+            </div>
+            <span>Гаманці</span>
+        </a>
+
+        <a href="/Catalog?category=accessories" class="category-card">
+            <div class="category-icon">
+                <i data-lucide="lock-keyhole"></i>
+            </div>
+            <span>Аксесуари</span>
+        </a>
+
+    </div>
+</section>
+
+<!-- Популярні товари -->
+<section class="products-section container">
+
+    <div class="section-header">
+
+        <h2 class="section-title">Обирають зараз</h2>
+
+        <div class="product-tabs">
+
+            <button class="product-tab active">
+                Хіти продажу
+            </button>
+
+            <button class="product-tab">
+                Новинки
+            </button>
+
+            <button class="product-tab">
+                Знижки
+            </button>
+
+        </div>
+    </div>
+
+    <div class="products-grid">
+
+        <!-- Товар 1 -->
+        <article class="product-card">
+
+            <a href="/Product/Details/1" class="product-image">
+                <i data-lucide="luggage"></i>
+            </a>
+
+            <a href="/Product/Details/1" class="product-name">
+                Мала валіза ручна поклажа – 40 л, 2,4 кг
+            </a>
+
+            <div class="product-bottom">
+
+                <div class="product-prices">
+                    <span class="product-price">3 600 грн</span>
+                </div>
+
+                <button class="buy-button">Купити</button>
+
+            </div>
+        </article>
+
+        <!-- Товар 2 -->
+        <article class="product-card">
+
+            <a href="/Product/Details/2" class="product-image">
+
+                <span class="discount-badge">−20%</span>
+
+                <i data-lucide="backpack"></i>
+
+            </a>
+
+            <a href="/Product/Details/2" class="product-name">
+                Дорожній рюкзак ручна поклажа – 25 л
+            </a>
+
+            <div class="product-bottom">
+
+                <div class="product-prices">
+                    <span class="old-price">4 390 грн</span>
+                    <span class="product-price sale-price">3 512 грн</span>
+                </div>
+
+                <button class="buy-button">Купити</button>
+
+            </div>
+        </article>
+
+        <!-- Товар 3 -->
+        <article class="product-card">
+
+            <a href="/Product/Details/3" class="product-image">
+
+                <span class="discount-badge">−35%</span>
+
+                <i data-lucide="briefcase"></i>
+
+            </a>
+
+            <a href="/Product/Details/3" class="product-name">
+                Бананка міська – 2,4 л
+            </a>
+
+            <div class="product-bottom">
+
+                <div class="product-prices">
+                    <span class="old-price">1 990 грн</span>
+                    <span class="product-price sale-price">1 293 грн</span>
+                </div>
+
+                <button class="buy-button">Купити</button>
+
+            </div>
+        </article>
+
+        <!-- Товар 4 -->
+        <article class="product-card">
+
+            <a href="/Product/Details/4" class="product-image">
+                <i data-lucide="wallet"></i>
+            </a>
+
+            <a href="/Product/Details/4" class="product-name">
+                Чоловічий шкіряний гаманець
+            </a>
+
+            <div class="product-bottom">
+
+                <div class="product-prices">
+                    <span class="product-price">1 450 грн</span>
+                </div>
+
+                <button class="buy-button">Купити</button>
+
+            </div>
+        </article>
+
+    </div>
+
+    <div class="view-all">
+        <a href="/Catalog" class="btn-outline">
+            Дивитися всі товари
+        </a>
+    </div>
+
+</section>

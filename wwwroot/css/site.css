@@ -1,0 +1,1271 @@
+/* ==============================
+   Основні налаштування сайту
+============================== */
+
+:root {
+    --primary: #BC4008;
+    --primary-hover: #9D3406;
+    --dark: #202329;
+    --background: #FFFFFF;
+    --light: #F3F1EC;
+    --border: #DEDEDE;
+    --muted: #777777;
+    --sale: #B3261B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 15px;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--background);
+    color: var(--dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ==============================
+   Верхня панель
+============================== */
+
+.header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-main {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* Логотип */
+
+.logo {
+    width: 210px;
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+    .logo img {
+        max-width: 210px;
+        max-height: 65px;
+        object-fit: contain;
+    }
+
+/* Пошук */
+
+.search-form {
+    display: flex;
+    flex: 1;
+    height: 46px;
+    border: 1px solid var(--dark);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+    .search-form input {
+        width: 100%;
+        min-width: 0;
+        padding: 0 16px;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-size: 14px;
+    }
+
+        .search-form input::placeholder {
+            color: #999999;
+        }
+
+    .search-form button {
+        width: 54px;
+        flex-shrink: 0;
+        border: none;
+        background: var(--dark);
+        color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .search-form button:hover {
+            background: #393D45;
+        }
+
+    .search-form svg {
+        width: 19px;
+        height: 19px;
+    }
+
+/* Телефон */
+
+.header-phone {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+}
+
+    .header-phone strong {
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .header-phone small {
+        font-size: 12px;
+        color: var(--muted);
+    }
+
+/* Кошик */
+
+.cart-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--light);
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+    .cart-button:hover {
+        background: var(--dark);
+        color: #FFFFFF;
+    }
+
+    .cart-button svg {
+        width: 19px;
+        height: 19px;
+    }
+
+.cart-count {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-radius: 50%;
+    min-width: 23px;
+    height: 23px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* ==============================
+   Навігаційне меню
+============================== */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+    .navigation a {
+        position: relative;
+        padding: 14px 0;
+        font-size: 14px;
+        font-weight: 700;
+        transition: 0.2s;
+    }
+
+        .navigation a:hover {
+            color: var(--primary);
+        }
+
+        .navigation a.active {
+            color: var(--primary);
+        }
+
+            .navigation a.active::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 3px;
+                background: var(--primary);
+            }
+
+    .navigation .sale-link {
+        color: var(--sale);
+    }
+
+/* ==============================
+   Нижня панель
+============================== */
+
+.footer {
+    background: var(--dark);
+    color: #FFFFFF;
+    padding: 48px 0;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 60px;
+}
+
+/* Логотип у нижній панелі */
+
+.footer-logo a {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.footer-logo img {
+    max-width: 210px;
+    max-height: 80px;
+    object-fit: contain;
+}
+
+/* Колонки нижньої панелі */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+    .footer-column h3 {
+        color: #B8B8B8;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .footer-column a {
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+        .footer-column a:hover {
+            color: #E68B5C;
+        }
+
+    .footer-column p {
+        font-size: 14px;
+        color: #DDDDDD;
+    }
+
+/* Соціальні мережі */
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+    .social-links a {
+        width: 38px;
+        height: 38px;
+        border: 1px solid #555960;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+    }
+
+        .social-links a:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+    .social-links svg {
+        width: 19px;
+        height: 19px;
+    }
+
+/* ==============================
+   Адаптація під мобільні пристрої
+============================== */
+
+@media (max-width: 900px) {
+
+    .header-main {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .logo {
+        flex: 1;
+    }
+
+    .search-form {
+        order: 4;
+        flex-basis: 100%;
+    }
+
+    .navigation {
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 24px;
+    }
+
+    .footer-content {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .header-phone {
+        display: none;
+    }
+
+    .logo {
+        min-width: 100px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+/* ==============================
+   Головний банер
+============================== */
+
+.hero {
+    background: var(--light);
+    padding: 56px 0;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: #FFFFFF;
+    color: var(--sale);
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-text h1 {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Основні кнопки */
+
+.btn-primary,
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 24px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: 1px solid var(--primary);
+}
+
+    .btn-primary:hover {
+        background: var(--primary-hover);
+        border-color: var(--primary-hover);
+    }
+
+.btn-outline {
+    border: 1px solid var(--dark);
+    color: var(--dark);
+    background: transparent;
+}
+
+    .btn-outline:hover {
+        background: var(--dark);
+        color: #FFFFFF;
+    }
+
+/* Фотографія банера */
+
+.hero-image {
+    background: #E8E3DA;
+    border-radius: 20px;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: #686B70;
+    overflow: hidden;
+}
+
+    .hero-image svg {
+        width: 100px;
+        height: 100px;
+        stroke-width: 1,4;
+    }
+
+    .hero-image span {
+        font-size: 14px;
+    }
+
+    .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+/* ==============================
+   Категорії
+============================== */
+
+.categories-section {
+    padding-top: 56px;
+    padding-bottom: 30px;
+}
+
+.section-title {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.category-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 12px;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    transition: 0.2s;
+}
+
+    .category-card:hover {
+        border-color: var(--primary);
+        background: #FAF8F5;
+    }
+
+.category-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .category-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+
+.category-card span {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* ==============================
+   Популярні товари
+============================== */
+
+.products-section {
+    padding-top: 32px;
+    padding-bottom: 80px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+/* Вкладки товарів */
+
+.product-tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.product-tab {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--dark);
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+    .product-tab:hover {
+        border-color: var(--dark);
+    }
+
+    .product-tab.active {
+        background: var(--dark);
+        border-color: var(--dark);
+        color: #FFFFFF;
+    }
+
+/* Сітка товарів */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+/* Картка товару */
+
+.product-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #FFFFFF;
+    transition: 0.2s;
+}
+
+    .product-card:hover {
+        border-color: #B8B8B8;
+    }
+
+/* Зображення товару */
+
+.product-image {
+    position: relative;
+    background: var(--light);
+    border-radius: 9px;
+    aspect-ratio: 6 / 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+    .product-image svg {
+        width: 64px;
+        height: 64px;
+        color: #A39E91;
+        stroke-width: 1,5;
+    }
+
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+/* Позначка знижки */
+
+.discount-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--sale);
+    color: #FFFFFF;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Назва товару */
+
+.product-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    min-height: 42px;
+}
+
+    .product-name:hover {
+        color: var(--primary);
+    }
+
+/* Ціна та кнопка */
+
+.product-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.product-prices {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.product-price {
+    font-size: 19px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.old-price {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.sale-price {
+    color: var(--sale);
+}
+
+.buy-button {
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #FFFFFF;
+    padding: 13px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+    .buy-button:hover {
+        background: var(--primary-hover);
+    }
+
+/* Перехід до каталогу */
+
+.view-all {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+/* ==============================
+   Адаптивність головної сторінки
+============================== */
+
+@media (max-width: 1000px) {
+
+    .hero-text h1 {
+        font-size: 36px;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+
+    .hero {
+        padding: 32px 0;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text h1 {
+        font-size: 30px;
+    }
+
+    .hero-image {
+        min-height: 240px;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .products-grid {
+        gap: 12px;
+    }
+
+    .product-card {
+        padding: 10px;
+    }
+
+    .product-bottom {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .product-price {
+        font-size: 17px;
+    }
+
+    .product-tabs {
+        flex-wrap: wrap;
+    }
+}
+/* Оновлене оформлення головного банера */
+
+.hero {
+    padding: 40px 0;
+}
+
+.hero-content {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+}
+
+.hero-text h1 {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+    margin-bottom: 32px;
+}
+
+.hero-image {
+    min-height: 320px;
+    border-radius: 16px;
+}
+
+.hero-buttons {
+    gap: 14px;
+}
+
+    .hero-buttons a {
+        padding: 16px 24px;
+    }
+
+/* Адаптація під мобільні пристрої */
+
+@media (max-width: 900px) {
+    .hero-text h1 {
+        font-size: 32px;
+    }
+
+    .hero-content {
+        gap: 24px;
+    }
+}
+
+@media (max-width: 650px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text h1 {
+        font-size: 30px;
+        margin-bottom: 24px;
+    }
+
+    .hero-image {
+        min-height: 240px;
+    }
+}
+/* ==============================
+   Сторінка каталогу
+============================== */
+
+.catalog-page {
+    padding-top: 24px;
+    padding-bottom: 70px;
+}
+
+/* Навігаційний шлях */
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+    .breadcrumbs a:hover {
+        color: var(--primary);
+    }
+
+    .breadcrumbs svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .breadcrumbs span {
+        color: var(--dark);
+    }
+
+/* Заголовок каталогу */
+
+.catalog-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+    .catalog-heading h1 {
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    .catalog-heading span {
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+/* Основна структура */
+
+.catalog-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+}
+
+/* ==============================
+   Бічна панель фільтрації
+============================== */
+
+.catalog-filters {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    background: #FFFFFF;
+}
+
+.filters-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+    .filters-heading h2 {
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .filters-heading svg {
+        width: 18px;
+        height: 18px;
+        color: var(--muted);
+    }
+
+/* Групи фільтрів */
+
+.filter-group {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+    .filter-group h3 {
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 14px;
+    }
+
+/* Поля введення ціни */
+
+.price-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .price-inputs input {
+        width: 100%;
+        min-width: 0;
+        height: 38px;
+        padding: 0 10px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        outline: none;
+        font-size: 13px;
+    }
+
+        .price-inputs input:focus {
+            border-color: var(--primary);
+        }
+
+        .price-inputs input::-webkit-inner-spin-button,
+        .price-inputs input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+    .price-inputs span {
+        color: var(--muted);
+    }
+
+/* Варіанти фільтрації */
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+    .filter-option:last-child {
+        margin-bottom: 0;
+    }
+
+    .filter-option input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--primary);
+        cursor: pointer;
+    }
+
+/* Вибір кольору */
+
+.filter-colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.color-option {
+    position: relative;
+    cursor: pointer;
+}
+
+    .color-option input {
+        position: absolute;
+        opacity: 0;
+        width: 28px;
+        height: 28px;
+        cursor: pointer;
+    }
+
+.color-swatch {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #D0D0D0;
+}
+
+.color-option input:checked + .color-swatch {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.color-option input:focus-visible + .color-swatch {
+    outline: 2px solid var(--dark);
+    outline-offset: 3px;
+}
+
+.all-colors {
+    background: conic-gradient( #252525, #345478, #62765A, #D8C7AC, #795548, #252525 );
+}
+
+/* Кнопки фільтрації */
+
+.filter-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 20px;
+}
+
+    .filter-actions .btn-primary {
+        width: 100%;
+        padding: 13px 10px;
+        font-size: 13px;
+    }
+
+.reset-filters {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+}
+
+    .reset-filters:hover {
+        color: var(--primary);
+    }
+
+/* ==============================
+   Основна частина каталогу
+============================== */
+
+.catalog-content {
+    min-width: 0;
+}
+
+/* Сортування */
+
+.catalog-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+    .catalog-toolbar label {
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .catalog-toolbar select {
+        min-height: 40px;
+        padding: 8px 30px 8px 12px;
+        background: #FFFFFF;
+        color: var(--dark);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        outline: none;
+        cursor: pointer;
+        max-width: 100%;
+    }
+
+        .catalog-toolbar select:focus {
+            border-color: var(--primary);
+        }
+
+/* Сітка карток товарів */
+
+.catalog-products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+    .catalog-products-grid .product-card {
+        min-width: 0;
+    }
+
+    .catalog-products-grid .product-image {
+        aspect-ratio: 1 / 1;
+    }
+
+    .catalog-products-grid .product-name {
+        min-height: 42px;
+    }
+
+/* Кнопка показу додаткових товарів */
+
+.catalog-load-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+    .catalog-load-more button[hidden] {
+        display: none;
+    }
+
+/* Якщо товари не знайдено */
+
+.empty-catalog {
+    min-height: 320px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    text-align: center;
+}
+
+    .empty-catalog svg {
+        width: 48px;
+        height: 48px;
+        color: var(--muted);
+    }
+
+    .empty-catalog h3 {
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .empty-catalog p {
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+/* ==============================
+   Адаптивність каталогу
+============================== */
+
+@media (max-width: 1100px) {
+
+    .catalog-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .catalog-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+
+    .catalog-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-heading h1 {
+        font-size: 28px;
+    }
+
+    .catalog-products-grid {
+        gap: 12px;
+    }
+
+    .catalog-filters {
+        padding: 16px;
+    }
+
+    .catalog-toolbar {
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .catalog-products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Кількість товарів після сортування */
+
+.catalog-count {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 8px;
+    white-space: nowrap;
+}
+
+.catalog-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 650px) {
+    .catalog-count {
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,443 @@
+﻿@model List<sakvoyage.Models.Product>
+
+@{
+    ViewData["Title"] = ViewBag.CategoryName;
+
+    string category = ViewBag.Category ?? "";
+    string search = ViewBag.Search ?? "";
+    string sort = ViewBag.Sort ?? "";
+    string size = ViewBag.Size ?? "";
+    string material = ViewBag.Material ?? "";
+    string color = ViewBag.Color ?? "";
+    string brand = ViewBag.Brand ?? "";
+    bool sale = ViewBag.Sale == true;
+
+    var sizes = new[] { "S", "M", "L" };
+
+    var materials = new[]
+    {
+        "ABS-пластик",
+        "Полікарбонат",
+        "Поліпропілен",
+        "Поліестер",
+        "Шкіра"
+    };
+
+    var colors = new Dictionary<string, string>
+    {
+        { "Чорний", "#252525" },
+        { "Сірий", "#999999" },
+        { "Бежевий", "#D8C7AC" },
+        { "Синій", "#345478" },
+        { "Коричневий", "#795548" },
+        { "Зелений", "#62765A" }
+    };
+
+    var brands = new[] { "Travelite", "Samsonite" };
+}
+
+<div class="container catalog-page">
+
+    <!-- Навігаційний шлях -->
+    <div class="breadcrumbs">
+        <a href="/">Головна</a>
+        <i data-lucide="chevron-right"></i>
+        <span>@ViewBag.CategoryName</span>
+    </div>
+
+    <!-- Заголовок каталогу -->
+    <div class="catalog-heading">
+        <h1>@ViewBag.CategoryName</h1>
+    </div>
+
+    <form method="get"
+          action="/Catalog"
+          id="catalogForm"
+          class="catalog-layout">
+
+        <!-- Збереження параметрів каталогу -->
+        <input type="hidden" name="category" value="@category" />
+        <input type="hidden" name="search" value="@search" />
+        <input type="hidden" name="sale" value="@(sale ? "true" : "false")" />
+
+        <!-- Бічна панель фільтрації -->
+        <aside class="catalog-filters">
+
+            <div class="filters-heading">
+                <h2>Фільтри</h2>
+                <i data-lucide="sliders-horizontal"></i>
+            </div>
+
+            <!-- Ціна -->
+            <div class="filter-group">
+
+                <h3>Ціна, грн</h3>
+
+                <div class="price-inputs">
+
+                    <input type="number"
+                           name="minPrice"
+                           min="0"
+                           placeholder="Від"
+                           value="@ViewBag.MinPrice" />
+
+                    <span>–</span>
+
+                    <input type="number"
+                           name="maxPrice"
+                           min="0"
+                           placeholder="До"
+                           value="@ViewBag.MaxPrice" />
+
+                </div>
+            </div>
+
+            <!-- Розмір -->
+            <div class="filter-group">
+
+                <h3>Розмір</h3>
+
+                <label class="filter-option">
+                    <input type="radio"
+                           name="size"
+                           value=""
+                           checked="@(size == "")" />
+                    Усі розміри
+                </label>
+
+                @foreach (var item in sizes)
+                {
+                        <label class="filter-option">
+
+                            <input type="radio"
+                                   name="size"
+                                   value="@item"
+                                   checked="@(size == item)" />
+
+                        @item
+
+                        </label>
+                }
+
+            </div>
+
+            <!-- Матеріал -->
+            <div class="filter-group">
+
+                <h3>Матеріал</h3>
+
+                <label class="filter-option">
+                    <input type="radio"
+                           name="material"
+                           value=""
+                           checked="@(material == "")" />
+                    Усі матеріали
+                </label>
+
+                @foreach (var item in materials)
+                {
+                        <label class="filter-option">
+
+                            <input type="radio"
+                                   name="material"
+                                   value="@item"
+                                   checked="@(material == item)" />
+
+                        @item
+
+                        </label>
+                }
+
+            </div>
+
+            <!-- Колір -->
+            <div class="filter-group">
+
+                <h3>Колір</h3>
+
+                <div class="filter-colors">
+
+                    <label class="color-option"
+                           title="Усі кольори">
+
+                        <input type="radio"
+                               name="color"
+                               value=""
+                               checked="@(color == "")" />
+
+                        <span class="color-swatch all-colors"></span>
+
+                    </label>
+
+                    @foreach (var item in colors)
+                    {
+                            <label class="color-option"
+                                   title="@item.Key">
+
+                                <input type="radio"
+                                       name="color"
+                                       value="@item.Key"
+                                       checked="@(color == item.Key)" />
+
+                                <span class="color-swatch"
+                                      style="background-color: @item.Value">
+                                </span>
+
+                            </label>
+                    }
+
+                </div>
+            </div>
+
+            <!-- Бренд -->
+            <div class="filter-group">
+
+                <h3>Бренд</h3>
+
+                <label class="filter-option">
+                    <input type="radio"
+                           name="brand"
+                           value=""
+                           checked="@(brand == "")" />
+                    Усі бренди
+                </label>
+
+                @foreach (var item in brands)
+                {
+                        <label class="filter-option">
+
+                            <input type="radio"
+                                   name="brand"
+                                   value="@item"
+                                   checked="@(brand == item)" />
+
+                        @item
+
+                        </label>
+                }
+
+            </div>
+
+            <!-- Кнопки фільтрації -->
+            <div class="filter-actions">
+
+                <button type="submit" class="btn-primary">
+                    Показати товари
+                </button>
+
+                <a asp-controller="Catalog"
+                   asp-action="Index"
+                   asp-route-category="@category"
+                   asp-route-search="@search"
+                   asp-route-sale="@sale"
+                   class="reset-filters">
+
+                    Скинути фільтри
+
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Основна частина каталогу -->
+        <div class="catalog-content">
+
+            <!-- Сортування та кількість товарів -->
+            <div class="catalog-toolbar">
+
+                <label for="sort">Сортувати:</label>
+
+                <select name="sort"
+                        id="sort"
+                        onchange="this.form.submit()">
+
+                    <option value=""
+                            selected="@(sort == "")">
+                        За популярністю
+                    </option>
+
+                    <option value="price-asc"
+                            selected="@(sort == "price-asc")">
+                        Від дешевих до дорогих
+                    </option>
+
+                    <option value="price-desc"
+                            selected="@(sort == "price-desc")">
+                        Від дорогих до дешевих
+                    </option>
+
+                </select>
+
+                <!-- Кількість знайдених товарів -->
+                <span class="catalog-count">
+                    Кількість товарів: @Model.Count
+                </span>
+
+            </div>
+
+            @if (Model.Count == 0)
+            {
+                    <!-- Якщо товари не знайдено -->
+                    <div class="empty-catalog">
+
+                        <i data-lucide="search-x"></i>
+
+                        <h3>Товари не знайдено</h3>
+
+                        <p>Спробуйте змінити параметри фільтрації.</p>
+
+                    </div>
+            }
+            else
+            {
+                    <!-- Картки товарів -->
+                    <div class="catalog-products-grid">
+
+                    @foreach (var product in Model)
+                    {
+                        string productIcon = product.Category switch
+                        {
+                            "suitcases" => "luggage",
+                            "bags" => "shopping-bag",
+                            "backpacks" => "backpack",
+                            "waistbags" => "briefcase",
+                            "wallets" => "wallet",
+                            _ => "package"
+                        };
+
+                                <article class="product-card">
+
+                                    <!-- Зображення товару -->
+                                    <a href="/Product/Details/@product.Id"
+                                       class="product-image">
+
+                                @if (product.DiscountPercent > 0)
+                                {
+                                                <span class="discount-badge">
+                                                    −@product.DiscountPercent%
+                                                </span>
+                                }
+
+                                @if (!string.IsNullOrEmpty(product.ImageUrl))
+                                {
+                                                <img src="@product.ImageUrl"
+                                                     alt="@product.Name" />
+                                }
+                                else
+                                {
+                                                <i data-lucide="@productIcon"></i>
+                                }
+
+                                    </a>
+
+                                    <!-- Назва товару -->
+                                    <a href="/Product/Details/@product.Id"
+                                       class="product-name">
+
+                                @product.Name
+
+                                    </a>
+
+                                    <!-- Ціна та кнопка покупки -->
+                                    <div class="product-bottom">
+
+                                        <div class="product-prices">
+
+                                    @if (product.DiscountPercent > 0)
+                                    {
+                                                    <span class="old-price">
+                                            @product.OldPrice?.ToString("N0") грн
+                                                    </span>
+                                    }
+
+                                            <span class="product-price @(product.DiscountPercent > 0 ? "sale-price" : "")">
+
+                                        @product.Price.ToString("N0") грн
+
+                                            </span>
+
+                                        </div>
+
+                                        <button type="button"
+                                                class="buy-button"
+                                                data-product-id="@product.Id">
+
+                                            Купити
+
+                                        </button>
+
+                                    </div>
+
+                                </article>
+                    }
+
+                    </div>
+
+                    <!-- Показати більше товарів -->
+                    <div class="catalog-load-more">
+
+                        <button type="button"
+                                class="btn-outline"
+                                id="loadMoreButton"
+                                hidden>
+
+                            Показати ще
+
+                        </button>
+
+                    </div>
+            }
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+        <script>
+
+            // Поступове відображення товарів
+            const catalogCards = document.querySelectorAll(
+                ".catalog-products-grid .product-card"
+            );
+
+            const loadMoreButton = document.getElementById(
+                "loadMoreButton"
+            );
+
+            let visibleCount = 9;
+
+            function updateCatalogCards() {
+
+                catalogCards.forEach((card, index) => {
+
+                    card.style.display =
+                        index < visibleCount ? "" : "none";
+
+                });
+
+                if (loadMoreButton) {
+
+                    loadMoreButton.hidden =
+                        visibleCount >= catalogCards.length;
+
+                }
+            }
+
+            if (loadMoreButton) {
+
+                loadMoreButton.addEventListener("click", function () {
+
+                    visibleCount += 9;
+
+                    updateCatalogCards();
+
+                });
+            }
+
+            updateCatalogCards();
+
+        </script>
+}

@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] — Sakvoyage</title>
+
+    <!-- Основні стилі -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <!-- Шрифт Manrope -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <!-- Іконки -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Верхня панель сайту -->
+    <header class="header">
+
+        <div class="container header-main">
+
+            <!-- Місце для логотипу -->
+            <a href="/" class="logo">
+                <span>Логотип</span>
+            </a>
+
+            <!-- Пошук товарів -->
+            <form class="search-form" action="/Catalog" method="get">
+
+                <input type="text"
+                       name="search"
+                       placeholder="Пошук товарів..." />
+
+                <button type="submit" aria-label="Пошук">
+                    <i data-lucide="search"></i>
+                </button>
+
+            </form>
+
+            <!-- Контактний телефон -->
+            <div class="header-phone">
+                <strong>[ВАШ ТЕЛЕФОН]</strong>
+                <small>Пн–Пт 9:00–18:00</small>
+            </div>
+
+            <!-- Кошик -->
+            <a href="/Cart" class="cart-button">
+
+                <i data-lucide="shopping-bag"></i>
+
+                Кошик
+
+                <span class="cart-count">0</span>
+
+            </a>
+
+        </div>
+
+        <!-- Навігаційне меню -->
+        <nav class="container navigation">
+
+            <a href="/Catalog?category=suitcases">
+                Валізи
+            </a>
+
+            <a href="/Catalog?category=bags">
+                Сумки
+            </a>
+
+            <a href="/Catalog?category=backpacks">
+                Рюкзаки
+            </a>
+
+            <a href="/Catalog?category=waistbags">
+                Бананки
+            </a>
+
+            <a href="/Catalog?category=wallets">
+                Гаманці
+            </a>
+
+            <a href="/Catalog?category=accessories">
+                Аксесуари
+            </a>
+
+            <a href="/Catalog?sale=true" class="sale-link">
+                Знижки %
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- Основний вміст сторінки -->
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- Нижня панель сайту -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <!-- Місце для логотипу -->
+            <div class="footer-logo">
+
+                <a href="/">
+                    Логотип
+                </a>
+
+            </div>
+
+            <!-- Каталог -->
+            <div class="footer-column">
+
+                <h3>Каталог</h3>
+
+                <a href="/Catalog?category=suitcases">
+                    Валізи
+                </a>
+
+                <a href="/Catalog?category=bags">
+                    Сумки
+                </a>
+
+                <a href="/Catalog?category=backpacks">
+                    Рюкзаки
+                </a>
+
+                <a href="/Catalog?category=waistbags">
+                    Бананки
+                </a>
+
+                <a href="/Catalog?category=wallets">
+                    Гаманці
+                </a>
+
+                <a href="/Catalog?category=accessories">
+                    Аксесуари
+                </a>
+
+            </div>
+
+            <!-- Контакти -->
+            <div class="footer-column">
+
+                <h3>Контакти</h3>
+
+                <!-- Номер телефону -->
+                <p>[ВАШ ТЕЛЕФОН]</p>
+
+                <!-- Адреса магазину -->
+                <p>[ВАША АДРЕСА]</p>
+
+                <!-- Соціальні мережі -->
+                <div class="social-links">
+
+                    <a href="#" aria-label="Instagram">
+                        <i data-lucide="instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Facebook">
+                        <i data-lucide="facebook"></i>
+                    </a>
+
+                    <a href="#" aria-label="Telegram">
+                        <i data-lucide="send"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!-- Підключення іконок -->
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
